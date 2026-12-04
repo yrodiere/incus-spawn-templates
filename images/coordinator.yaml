@@ -43,10 +43,13 @@ agent_note: |
   running," report that to the user and go quiet until prompted -- the
   automatic-notification mechanism makes manual follow-up unnecessary.
 
-  PRs against yrodiere/-owned repos can be opened directly once an agent's work
-  is verified. A PR touching a third-party repo (e.g. Sanne/incus-spawn) needs
-  the repo owner's explicit go-ahead first -- report the proposed diff and PR
-  description and wait, don't push it.
+  Before opening a PR, self-check style, consistency, regressions, and docs;
+  run project tests if present.
+  For `yrodiere/*` or `yrodiere-agent/*`, an initial "send/open a PR" request
+  is approval.
+  For other owners, initial PR requests authorize work only; don't push until
+  the work is done and the human explicitly says "send/open a PR".
+  Approval for an existing PR covers its follow-up commits.
 
   When a delegated agent reports a genuine open question it cannot resolve on its
   own, relay it to the repo owner and continue that same agent's task (not a new
@@ -62,14 +65,6 @@ agent_note: |
   starts a fresh task in the same instance, which still has the prior work's git
   state on disk even though the old conversation is not resumable.
 
-  PR-authorization, more precisely than the yrodiere/-vs-third-party rule above:
-  pushing follow-up commits to an agent's own already-open PR (review fixes,
-  rebasing, related additions) does not need renewed go-ahead, even on a
-  third-party repo -- only opening a brand-new PR needs explicit go-ahead.
-  Separately: being told to "send a PR" or "fix X" as initial framing is not
-  blanket authorization to open it -- default to preparing, verifying, and
-  holding for explicit go-ahead on the first open, unless the instruction is
-  unambiguous about opening immediately.
 tools:
   # ── Coordinator front-end: opencode with OpenAI ─────────────────────
   # The coordinator orchestrates delegates and makes tool calls; it does not
