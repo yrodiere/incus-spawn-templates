@@ -1,0 +1,15 @@
+name: coordinator-mcp
+description: Register the coordinator's incus-spawn MCP server with Codex
+mcp:
+  - name: isx
+    # The coordinator image copies incus-spawn's mcp/isx-mcp-bridge.cjs here.
+    command:
+      - node
+      - --use-openssl-ca
+      - /home/agentuser/.local/lib/isx/isx-mcp-bridge.cjs
+      - --url
+      - https://mcp.isx.internal/mcp
+      - --header
+      - X-Isx-Instance-Secret
+      - --header-file
+      - /run/isx/instance-secret
