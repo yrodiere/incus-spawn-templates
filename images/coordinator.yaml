@@ -66,40 +66,14 @@ agent_note: |
   state on disk even though the old conversation is not resumable.
 
 tools:
-  # ── Coordinator front-end: opencode with OpenAI ─────────────────────
-  # The coordinator orchestrates delegates and makes tool calls; it does not
-  # generate code itself. gpt-6-luna is fast and suited for orchestration.
-  #
-  # To revert the coordinator front-end to Claude Code:
-  #   1. Uncomment the claude and headroom entries below.
-  #   2. Comment out or remove the opencode entry.
-  #   3. Change default-action to: claude
-  - opencode:
-      provider: openai
+  - codex:
       model: gpt-6-luna
-  # To use an Anthropic model in opencode instead:
-  #   - opencode:
-  #       provider: anthropic
-  #       model: claude-sonnet-5-5
-  # To use a Gemini model in opencode instead:
-  #   - opencode:
-  #       provider: google
-  #       model: gemini-3.8-flash
-
-  # ── Claude Code: disabled ────────────────────────────────────────────
-  # Uncomment to restore Claude Code as the front-end: change
-  # default-action to claude.
-  # - claude:
-  #     model: claude-sonnet-5-5
-  #     attribution-commit: ""
-  #     attribution-pr: ""
-  # - headroom
-
+  - coordinator-mcp
   - gh
   - atlassian-mcp
   - develocity-mcp
   - zsh
-default-action: opencode
+default-action: codex
 packages:
   - iptables-nft
   - jq
@@ -112,10 +86,10 @@ host-resources:
     path: ~/.gitconfig
     mode: copy
   - source: ~/workspaces/incus-spawn/incus-spawn-templates/files/AGENTS.md
-    path: ~/.claude/CLAUDE.md
+    path: ~/.codex/AGENTS.md
     mode: copy
-  - source: ~/workspaces/incus-spawn/incus-spawn-templates/files/AGENTS.md
-    path: ~/.config/opencode/AGENTS.md
+  - source: ~/workspaces/incus-spawn/incus-spawn-templates/files/isx-mcp-bridge.cjs
+    path: ~/.local/lib/isx/isx-mcp-bridge.cjs
     mode: copy
   - source: ~/.ssh/agent-authorized-keys
     path: .ssh/authorized-keys
