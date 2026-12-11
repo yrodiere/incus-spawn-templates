@@ -1,7 +1,7 @@
 name: coordinator-mcp
 description: Register the coordinator's incus-spawn MCP server with Codex
 mcp:
-  - name: isx
+  - name: isx-coordinator
     # The coordinator image copies incus-spawn's mcp/isx-mcp-bridge.cjs here.
     command:
       - node
