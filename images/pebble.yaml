@@ -14,5 +14,5 @@ agent_note: |
 repos:
   - url: https://github.com/yrodiere/diagface.git
     path: ~/diagface
-  - url: https://github.com/yrodiere/event-alarm.git
-    path: ~/event-alarm
+  - url: https://github.com/yrodiere/calendar-alarm.git
+    path: ~/calendar-alarm
