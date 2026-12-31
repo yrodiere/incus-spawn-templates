@@ -12,7 +12,7 @@ agent_note: |
   For Android device tests on Linux x86_64, start emulator -avd pebble-phone -no-window -no-audio -gpu software -no-snapshot, then wait for sys.boot_completed via adb.
   Verify the official phone app connection, real calendar providers and vibration separately on paired devices.
 repos:
-  - url: https://github.com/yrodiere/diagface.git
-    path: ~/diagface
   - url: https://github.com/yrodiere/calendar-alarm.git
     path: ~/calendar-alarm
+  - url: https://github.com/yrodiere/diagface.git
+    path: ~/diagface
