@@ -2,6 +2,7 @@ name: pebble
 description: Pebble watchapp and Android companion development for Pebble Time 2
 parent: dev-minimal
 type: kvm
+gui: true
 tools:
   - pebble-sdk
   - android-sdk
